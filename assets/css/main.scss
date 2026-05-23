@@ -260,13 +260,15 @@ a {
   animation: hex-flood 6s ease-out infinite;
 }
 
-// Trail hexes appear first (3.0s–3.5s into the 6s cycle; delay = target_time − 3.18s)
+// Trail hexes appear first (3.0s–3.6s into the 6s cycle; delay = target_time − 3.18s)
+.hex--flood-trail-0 { animation-delay: -0.28s; } // start hex — first cell touched
 .hex--flood-trail-1 { animation-delay: -0.18s; }
 .hex--flood-trail-2 { animation-delay: -0.08s; }
 .hex--flood-trail-3 { animation-delay:  0.02s; }
 .hex--flood-trail-4 { animation-delay:  0.12s; }
 .hex--flood-trail-5 { animation-delay:  0.22s; }
 .hex--flood-trail-6 { animation-delay:  0.32s; }
+.hex--flood-trail-7 { animation-delay:  0.42s; } // end hex — last trail cell
 // Interior enclosed hexes flood in after trail (3.65s–4.10s into the cycle)
 .hex--flood-1 { animation-delay: 0.47s; }
 .hex--flood-2 { animation-delay: 0.62s; }
