@@ -409,6 +409,90 @@ a {
   }
 }
 
+// -----------------------------------------------------------------------------
+// Pattern showcase section
+// -----------------------------------------------------------------------------
+
+.pattern-showcase {
+  background: $bg;
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 5vw, 80px);
+
+  &__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $accent;
+    margin: 0 0 16px;
+  }
+
+  &__headline {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $ink;
+    margin: 0 0 20px;
+  }
+
+  &__body {
+    font-size: clamp(17px, 1.6vw, 19px);
+    line-height: 1.65;
+    color: $muted;
+    max-width: 56ch;
+    margin: 0 0 48px;
+  }
+
+  &__tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+}
+
+.pattern-tier {
+  background: #fff;
+  border: 1.5px solid $hairline;
+  border-radius: 16px;
+  padding: 24px;
+
+  &__label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $muted;
+    margin: 0 0 10px;
+  }
+
+  &__desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: $ink;
+    margin: 0;
+  }
+
+  &--premium {
+    border-color: $accent;
+    .pattern-tier__label { color: $accent; }
+  }
+
+  &--seasonal {
+    border-color: $blob-blue;
+    .pattern-tier__label { color: $blob-blue; }
+  }
+
+  &--topo {
+    border-color: $blob-green;
+    .pattern-tier__label { color: $blob-green; }
+  }
+}
+
 // FOMO closer section
 .fomo {
   padding: clamp(60px, 8vw, 100px) clamp(20px, 5vw, 60px);
