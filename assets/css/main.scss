@@ -1,0 +1,932 @@
+---
+---
+
+// Kulay palette
+$bg:      #FAFAFA;
+$ink:     #1A1A1A;
+$accent:  #FF6B4A;
+$muted:   #6C6C6C;
+$hairline: #EAE7E1;
+
+// Kulay colour-blob hues (used in the hero + screenshots)
+$blob-coral:  #FF6B4A;
+$blob-blue:   #4A8BFF;
+$blob-yellow: #FFD24A;
+$blob-violet: #A070FF;
+$blob-green:  #4ACB8B;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: $bg;
+  color: $ink;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+  &:hover { opacity: 0.75; }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// -----------------------------------------------------------------------------
+// Hero
+// -----------------------------------------------------------------------------
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px) clamp(32px, 4vw, 56px);
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+.hero__visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+}
+
+
+.hero__copy {
+  max-width: 620px;
+}
+
+.hero__tagline {
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+}
+
+.hero__description {
+  font-size: clamp(18px, 2.2vw, 22px);
+  color: $ink;
+  margin: 0 auto;
+  max-width: 36ch;
+}
+
+// -----------------------------------------------------------------------------
+// Waitlist section (below hero)
+// -----------------------------------------------------------------------------
+
+.waitlist-section {
+  border-top: 1px solid $hairline;
+  background: #fff;
+  padding: clamp(40px, 5vw, 80px) clamp(24px, 6vw, 96px);
+  display: flex;
+  justify-content: center;
+}
+
+.waitlist {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+}
+
+.waitlist__headline {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+
+.waitlist__copy {
+  color: $muted;
+  font-size: 16px;
+  margin: 0 auto 18px;
+  max-width: 38ch;
+}
+
+.waitlist__frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color-scheme: light;
+}
+
+// -----------------------------------------------------------------------------
+// Waitlist section CTA (links to /waitlist)
+// -----------------------------------------------------------------------------
+
+.waitlist__cta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.waitlist__cta-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: $accent;
+  color: #fff !important;
+  font-weight: 800;
+  font-size: 18px;
+  border-radius: 100px;
+  letter-spacing: -0.01em;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+}
+
+.waitlist__cta-note {
+  font-size: 14px;
+  color: $muted;
+  margin: 0;
+}
+
+// -----------------------------------------------------------------------------
+// Animated hero visual
+// -----------------------------------------------------------------------------
+
+.map {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  border-radius: 32px;
+  background: linear-gradient(150deg, #F2EFEA 0%, #E8E3DA 100%);
+  overflow: hidden;
+  box-shadow:
+    0 30px 60px -30px rgba(26, 26, 26, 0.25),
+    0 4px 12px -4px rgba(26, 26, 26, 0.08);
+}
+
+.map__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(26, 26, 26, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 50%, black 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 55%, transparent 100%);
+}
+
+// SVG hex map fills the .map container
+.hex-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hex--static {
+  transition: none;
+}
+
+// Trail: solid stroke draws in from start over 3 s, then holds 3–6 s, loops
+@keyframes trail-draw {
+  0%   { stroke-dashoffset: 558; }
+  50%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+// Solid trail fades out just after it finishes drawing
+@keyframes trail-draw-opacity {
+  0%, 50%  { opacity: 1; }
+  54%       { opacity: 0; }
+  100%      { opacity: 0; }
+}
+
+// Dotted trail cross-fades in once solid is done, fades before loop restart
+@keyframes trail-dots-opacity {
+  0%, 50%  { opacity: 0; }
+  54%       { opacity: 1; }
+  92%       { opacity: 1; }
+  100%      { opacity: 0; }
+}
+
+.hex-trail-draw {
+  stroke-dasharray: 558 558;
+  stroke-dashoffset: 558;
+  animation:
+    trail-draw 6s ease-in-out infinite,
+    trail-draw-opacity 6s linear infinite;
+}
+
+.hex-trail-dots {
+  opacity: 0;
+  animation: trail-dots-opacity 6s linear infinite;
+}
+
+// Flood hexes: hidden, then pop in staggered after trail closes (~3.2 s)
+@keyframes hex-flood {
+  0%, 53%  { fill-opacity: 0; transform: scale(0.6); }
+  60%       { fill-opacity: 0.7; transform: scale(1); }
+  91.7%     { fill-opacity: 0.7; transform: scale(1); }
+  100%      { fill-opacity: 0; transform: scale(1); }
+}
+
+.hex--flood {
+  fill-opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hex-flood 6s ease-out infinite;
+}
+
+// Trail hexes appear first (3.0s–3.6s into the 6s cycle; delay = target_time − 3.18s)
+.hex--flood-trail-0 { animation-delay: -0.28s; } // start hex — first cell touched
+.hex--flood-trail-1 { animation-delay: -0.18s; }
+.hex--flood-trail-2 { animation-delay: -0.08s; }
+.hex--flood-trail-3 { animation-delay:  0.02s; }
+.hex--flood-trail-4 { animation-delay:  0.12s; }
+.hex--flood-trail-5 { animation-delay:  0.22s; }
+.hex--flood-trail-6 { animation-delay:  0.32s; }
+.hex--flood-trail-7 { animation-delay:  0.42s; } // end hex — last trail cell
+// Interior enclosed hexes flood in after trail (3.65s–4.10s into the cycle)
+.hex--flood-1 { animation-delay: 0.47s; }
+.hex--flood-2 { animation-delay: 0.62s; }
+.hex--flood-3 { animation-delay: 0.77s; }
+.hex--flood-4 { animation-delay: 0.92s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hex-trail-draw    { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .hex-trail-dots    { animation: none; opacity: 0; }
+  .hex--flood        { animation: none; fill-opacity: 0.7; transform: scale(1); }
+  .confirm__badge    { animation: none !important; }
+}
+
+// -----------------------------------------------------------------------------
+// Habit hook (full-bleed dark intro section)
+// -----------------------------------------------------------------------------
+
+.habit-hook {
+  background: $ink;
+  color: #fff;
+  text-align: center;
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 5vw, 60px);
+
+  &__inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $accent;
+    margin: 0 0 16px;
+  }
+
+  &__headline {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+  }
+
+  &__body {
+    font-size: clamp(18px, 2vw, 20px);
+    line-height: 1.65;
+    color: rgba(#fff, 0.8);
+    max-width: 52ch;
+    margin: 0 auto;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Feature rows (alternating phone + copy narrative sections)
+// -----------------------------------------------------------------------------
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(40px, 6vw, 80px);
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 5vw, 80px);
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+
+  &--flip {
+    flex-direction: row-reverse;
+  }
+
+  &--dark {
+    max-width: none;
+    background: $ink;
+    color: #fff;
+    justify-content: center;
+
+    .feature-row__eyebrow { color: $accent; }
+    .feature-row__title   { color: #fff; }
+    .feature-row__body    { color: rgba(#fff, 0.8); }
+  }
+
+  @media (max-width: 720px) {
+    flex-direction: column-reverse;
+
+    &--flip {
+      flex-direction: column;
+    }
+  }
+
+  &__copy {
+    flex: 1;
+    max-width: 480px;
+  }
+
+  &__phone {
+    flex-shrink: 0;
+  }
+
+  &__eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $accent;
+    margin: 0 0 12px;
+  }
+
+  &__title {
+    font-size: clamp(26px, 3.5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 20px;
+  }
+
+  &__body {
+    font-size: clamp(16px, 1.8vw, 18px);
+    line-height: 1.7;
+    margin: 0 0 16px;
+  }
+
+  &__list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      font-size: 15px;
+      line-height: 2;
+
+      &::before {
+        content: "→ ";
+        color: $accent;
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Pattern showcase section
+// -----------------------------------------------------------------------------
+
+.pattern-showcase {
+  background: $bg;
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 5vw, 80px);
+
+  &__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $accent;
+    margin: 0 0 16px;
+  }
+
+  &__headline {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $ink;
+    margin: 0 0 20px;
+  }
+
+  &__body {
+    font-size: clamp(17px, 1.6vw, 19px);
+    line-height: 1.65;
+    color: $muted;
+    max-width: 56ch;
+    margin: 0 0 48px;
+  }
+
+  &__tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+}
+
+.pattern-tier {
+  background: #fff;
+  border: 1.5px solid $hairline;
+  border-radius: 16px;
+  padding: 24px;
+
+  &__label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $muted;
+    margin: 0 0 10px;
+  }
+
+  &__desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: $ink;
+    margin: 0;
+  }
+
+  &--premium {
+    border-color: $accent;
+    .pattern-tier__label { color: $accent; }
+  }
+
+  &--seasonal {
+    border-color: $blob-blue;
+    .pattern-tier__label { color: $blob-blue; }
+  }
+
+  &--topo {
+    border-color: $blob-green;
+    .pattern-tier__label { color: $blob-green; }
+  }
+}
+
+// FOMO closer section
+.fomo {
+  padding: clamp(60px, 8vw, 100px) clamp(20px, 5vw, 60px);
+  text-align: center;
+
+  &__inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  &__line {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+
+    &:last-of-type { margin-bottom: 32px; }
+  }
+
+  &__cta {
+    display: inline-block;
+    background: $accent;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.phone__frame {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 393 / 852;
+  border: 10px solid $ink;
+  border-radius: 44px;
+  padding: 0;
+  background: $ink;
+  position: relative;
+  overflow: hidden;
+
+  // Dynamic Island pill — centred at top, inset into the screen
+  &::before {
+    content: "";
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 20px;
+    border-radius: 10px;
+    background: #000;
+    z-index: 2;
+  }
+}
+
+.phone__screen-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+
+.site-footer {
+  margin-top: auto;
+  background: $ink;
+  color: #FAFAFA;
+  padding: clamp(40px, 5vw, 72px) clamp(24px, 6vw, 96px);
+}
+
+.site-footer__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.site-footer__mark {
+  font-weight: 800;
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.site-footer__nav {
+  display: flex;
+  gap: 28px;
+
+  a {
+    color: #FAFAFA;
+    font-weight: 600;
+    &:hover { color: $accent; opacity: 1; }
+  }
+}
+
+.site-footer__copy {
+  color: rgba(250, 250, 250, 0.6);
+  font-size: 13px;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(250, 250, 250, 0.1);
+  margin-top: 12px;
+}
+
+// -----------------------------------------------------------------------------
+// Confirmation page (thank-you / waitlist success)
+// -----------------------------------------------------------------------------
+
+.confirm {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(48px, 8vw, 96px) clamp(24px, 6vw, 96px);
+}
+
+.confirm__inner {
+  max-width: 560px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.confirm__badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    $blob-coral,
+    $blob-yellow,
+    $blob-green,
+    $blob-blue,
+    $blob-violet,
+    $blob-coral);
+  box-shadow: 0 8px 24px -8px rgba(26, 26, 26, 0.3);
+  animation: badge-spin 3.2s ease-in-out infinite;
+  margin-bottom: 4px;
+}
+
+@keyframes badge-spin {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.08) rotate(180deg); }
+}
+
+.confirm__headline {
+  font-size: clamp(44px, 7vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.02;
+}
+
+.confirm__subhead {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 600;
+  color: $ink;
+  margin: 0;
+}
+
+.confirm__incentive {
+  font-size: 17px;
+  color: $muted;
+  max-width: 36ch;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.confirm__widget {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 8px;
+}
+
+// -----------------------------------------------------------------------------
+// Dedicated waitlist page (/waitlist)
+// -----------------------------------------------------------------------------
+
+.waitlist-page {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(56px, 8vw, 96px) clamp(24px, 6vw, 48px);
+}
+
+.waitlist-page__inner {
+  max-width: 600px;
+  width: 100%;
+}
+
+.waitlist-page__eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $accent;
+  margin: 0 0 20px;
+}
+
+.waitlist-page__headline {
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+
+.waitlist-page__pitch {
+  font-size: clamp(17px, 2vw, 20px);
+  color: $muted;
+  line-height: 1.6;
+  margin: 0 0 40px;
+  max-width: 52ch;
+}
+
+.waitlist-page__form {
+  margin-bottom: 32px;
+}
+
+.waitlist-page__back {
+  font-size: 14px;
+  margin: 0;
+
+  a {
+    color: $muted;
+    &:hover { color: $accent; opacity: 1; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Text pages (privacy)
+// -----------------------------------------------------------------------------
+
+.page--text {
+  padding: clamp(48px, 7vw, 96px) clamp(24px, 6vw, 96px);
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.prose {
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+  }
+
+  p, ul { margin: 0 0 16px; }
+
+  ul { padding-left: 22px; }
+
+  li { margin-bottom: 6px; }
+
+  &__lede {
+    font-size: 20px;
+    line-height: 1.5;
+    color: $ink;
+  }
+
+  &__footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid $hairline;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Thanks page
+// -----------------------------------------------------------------------------
+
+.thanks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px);
+  padding: clamp(48px, 10vw, 120px) clamp(24px, 6vw, 64px);
+  overflow: hidden;
+
+  &__blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.18;
+    filter: blur(60px);
+
+    &--coral {
+      width: 420px;
+      height: 420px;
+      background: $blob-coral;
+      top: -80px;
+      right: -100px;
+    }
+
+    &--blue {
+      width: 320px;
+      height: 320px;
+      background: $blob-blue;
+      bottom: -60px;
+      left: -60px;
+    }
+
+    &--violet {
+      width: 260px;
+      height: 260px;
+      background: $blob-violet;
+      bottom: 20%;
+      right: 10%;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__heading {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    color: $ink;
+  }
+
+  &__body {
+    font-size: 18px;
+    line-height: 1.6;
+    color: $muted;
+    margin: 0;
+  }
+
+  &__share {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  &__share-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $muted;
+    margin: 0;
+  }
+
+  &__share-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__share-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    &--twitter {
+      background: $ink;
+      color: #fff;
+    }
+
+    &--copy {
+      background: transparent;
+      color: $ink;
+      border: 2px solid $hairline;
+    }
+  }
+
+  &__back {
+    font-size: 14px;
+    color: $muted;
+    text-decoration: none;
+    margin-top: 8px;
+
+    &:hover { color: $accent; }
+  }
+}
